@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Cata 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffdce8, #fff0f5, #fff7fb);
+      color: #6f4358;
+    }
+
+    .screen {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, #fff7fb, #fff0f5);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.8s ease;
+    }
+
+    .intro.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-title {
+      font-size: clamp(28px, 4vw, 42px);
+      color: #d05b86;
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeIn 1.4s forwards;
+    }
+
+    .intro-sub {
+      max-width: 540px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #92677a;
+      opacity: 0;
+      animation: fadeIn 1.4s forwards;
+      animation-delay: 0.8s;
+    }
+
+    .tap {
+      margin-top: 24px;
+      font-size: 14px;
+      color: #c17697;
+      opacity: 0;
+      animation: fadeIn 1.4s forwards;
+      animation-delay: 1.6s;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.65);
+      padding: 25px;
+      border-radius: 28px;
+      max-width: 460px;
+      width: 100%;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 15px 40px rgba(255,120,170,0.2);
+      text-align: center;
+      animation: fadeUp 0.9s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cover-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .bg-blur {
+      position: absolute;
+      inset: 0;
+      background: url("cover 2.jpg") center/cover no-repeat;
+      filter: blur(25px) brightness(0.8);
+      transform: scale(1.2);
+    }
+
+    .main-img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      height: 90%;
+      object-fit: contain;
+      border-radius: 15px;
+      box-shadow:
+        0 10px 30px rgba(0,0,0,0.2),
+        0 0 40px rgba(255,120,170,0.35);
+      transition: transform 8s ease;
+    }
+
+    h1 {
+      color: #ff5c8a;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .line {
+      margin: 10px 0;
+      line-height: 1.8;
+      min-height: 32px;
+    }
+
+    #question {
+      min-height: 48px;
+      margin-top: 18px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 999px;
+      margin: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.04);
+    }
+
+    .yes {
+      background: #ff5c8a;
+      color: white;
+    }
+
+    .no {
+      background: #ffd6e0;
+      color: #b84c72;
+      position: absolute;
+    }
+
+    .buttons {
+      position: relative;
+      height: 200px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .buttons.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #ff5c8a;
+      line-height: 1.7;
+      min-height: 50px;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 20px 16px;
+      }
+
+      .buttons {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="intro" id="intro">
+    <div class="intro-title">Hey… this is for you 💖</div>
+    <div class="intro-sub">
+      I made this specially for you, so please stay until the end.
+    </div>
+    <div class="tap">Tap anywhere</div>
+  </div>
+
+  <div class="screen" id="cover">
+    <div class="card">
+      <div class="cover-photo">
+        <div class="bg-blur"></div>
+        <img src="cover 2.jpg" class="main-img" alt="Cover photo">
+      </div>
+
+      <h1>Hi Cata 💖</h1>
+      <p>Just stay for a moment, okay? 😳</p>
+    </div>
+  </div>
+
+  <div class="screen" id="main">
+    <div class="card">
+      <h2 id="text1" class="line"></h2>
+      <h2 id="text2" class="line"></h2>
+      <h2 id="text3" class="line"></h2>
+      <h2 id="text4" class="line"></h2>
+      <h1 id="question"></h1>
+
+      <div class="buttons" id="buttons">
+        <button class="yes" onclick="yesClick()">YES</button>
+        <button class="no" id="no">NO</button>
+      </div>
+
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    const intro = document.getElementById("intro");
+    const music = document.getElementById("music");
+    const cover = document.getElementById("cover");
+    const main = document.getElementById("main");
+    const mainImg = document.querySelector(".main-img");
+
+    const text1 = document.getElementById("text1");
+    const text2 = document.getElementById("text2");
+    const text3 = document.getElementById("text3");
+    const text4 = document.getElementById("text4");
+    const question = document.getElementById("question");
+    const buttons = document.getElementById("buttons");
+    const no = document.getElementById("no");
+    const result = document.getElementById("result");
+
+    const timeline = {
+      zoomStart: 1200,
+      showMain: 6500,
+      line1Speed: 32,
+      line2Speed: 32,
+      line3Speed: 32,
+      line4Speed: 32,
+      questionSpeed: 45,
+      gapBetweenLines: 300
+    };
+
+    intro.addEventListener("click", () => {
+      intro.classList.add("hide");
+
+      music.volume = 0;
+      music.play().then(() => {
+        let vol = 0;
+        const fade = setInterval(() => {
+          if (vol < 1) {
+            vol += 0.05;
+            music.volume = Math.min(vol, 1);
+          } else {
+            clearInterval(fade);
+          }
+        }, 200);
+      }).catch(() => {});
+
+      setTimeout(() => {
+        cover.classList.add("active");
+      }, 250);
+
+      setTimeout(() => {
+        mainImg.style.transform = "translate(-50%, -50%) scale(1.08)";
+      }, timeline.zoomStart);
+
+      setTimeout(() => {
+        cover.classList.remove("active");
+        main.classList.add("active");
+        startTyping();
+      }, timeline.showMain);
+    });
+
+    function typeText(el, text, speed, cb) {
+      let i = 0;
+      el.innerHTML = "";
+
+      function typing() {
+        if (i < text.length) {
+          el.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typing, speed);
+        } else if (cb) {
+          setTimeout(cb, timeline.gapBetweenLines);
+        }
+      }
+
+      typing();
+    }
+
+    function startTyping() {
+      buttons.classList.remove("show");
+      result.innerHTML = "";
+
+      typeText(
+        text1,
+        "This might be random, but somehow you became someone I always look forward to.",
+        timeline.line1Speed,
+        () => {
+          typeText(
+            text2,
+            "Talking to you feels easy, soft, and weirdly comforting in a way I didn’t expect.",
+            timeline.line2Speed,
+            () => {
+              typeText(
+                text3,
+                "And somewhere between all the little moments, I realized I started liking you more than I planned to.",
+                timeline.line3Speed,
+                () => {
+                  typeText(
+                    text4,
+                    "So instead of pretending this is nothing, I’d rather be honest with you.",
+                    timeline.line4Speed,
+                    () => {
+                      setTimeout(() => {
+                        typeText(
+                          question,
+                          "Cata... will you be mine? 😳",
+                          timeline.questionSpeed,
+                          () => {
+                            buttons.classList.add("show");
+                          }
+                        );
+                      }, 500);
+                    }
+                  );
+                }
+              );
+            }
+          );
+        }
+      );
+    }
+
+    no.addEventListener("mouseover", move);
+    no.addEventListener("click", move);
+    no.addEventListener("touchstart", move);
+
+    function move(e) {
+      if (e) e.preventDefault();
+      no.style.left = Math.random() * 250 + "px";
+      no.style.top = Math.random() * 150 + "px";
+    }
+
+    function yesClick() {
+      result.innerHTML = "STOP 😭💖 I knew it... you’re mine now, Cata 😏";
+    }
+  </script>
+</body>
+</html>
